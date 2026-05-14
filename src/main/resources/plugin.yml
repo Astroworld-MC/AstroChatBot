@@ -1,0 +1,16 @@
+name: AstroChatBot
+main: com.astroworld.chatbot.AstroChatBot
+version: ${project.version}
+api-version: '1.20'
+author: Astroworld
+website: https://astroworldmc.com
+description: A keyword-matching chat bot with configurable responses and multi-language support.
+commands:
+  chatbot:
+    description: Manage AstroChatBot settings.
+    usage: /chatbot reload
+    permission: astrochatbot.admin
+permissions:
+  astrochatbot.admin:
+    description: Allows reloading AstroChatBot configuration.
+    default: op

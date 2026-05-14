@@ -1,0 +1,267 @@
+# AstroChatBot Configuration
+# https://astroworldmc.com
+
+# Prefix prepended to all bot messages. Supports & color codes.
+prefix: "&8[&b&lChat&f&lBot&8] &7"
+
+# Global cooldown per category in seconds.
+# Prevents the same category from triggering too often.
+cooldown-seconds: 8
+
+# Intent detection settings.
+# The bot only responds when it detects a question or help request.
+intent:
+  # Words that indicate a question when they start the message.
+  question-starters:
+    - "how"
+    - "what"
+    - "where"
+    - "when"
+    - "why"
+    - "can"
+    - "is"
+    - "does"
+    - "do"
+    - "are"
+    - "which"
+    - "hoe"
+    - "wat"
+    - "waar"
+    - "wanneer"
+    - "waarom"
+    - "kan"
+    - "wie"
+    - "como"
+    - "où"
+    - "ou"
+    - "dove"
+    - "gdzie"
+    - "hur"
+    - "jak"
+    - "co"
+    - "где"
+    - "как"
+    - "كيف"
+    - "哪里"
+    - "怎么"
+    - "どうやって"
+    - "何"
+    - "どこ"
+    - "いつ"
+    - "なぜ"
+    - "어떻게"
+    - "뭐"
+    - "어디"
+    - "언제"
+    - "왜"
+    - "कैसे"
+    - "क्या"
+    - "कहाँ"
+    - "कब"
+    - "क्यों"
+    - "nasıl"
+    - "nasil"
+    - "ne"
+    - "nerede"
+    - "ne zaman"
+    - "neden"
+  # Phrases anywhere in the message that indicate intent.
+  helper-patterns:
+    - "i need"
+    - "i want"
+    - "i cant"
+    - "i can't"
+    - "i dont know"
+    - "i don't know"
+    - "help me"
+    - "tell me"
+    - "show me"
+    - "ik wil"
+    - "ik kan niet"
+    - "weet niet"
+
+# Language detection markers.
+# The bot counts how many markers match and picks the best language.
+# English is the default fallback.
+languages:
+  en:
+    markers:
+      - "how"
+      - "what"
+      - "where"
+      - "when"
+      - "why"
+      - "help me"
+      - "i need"
+      - "i want"
+  nl:
+    markers:
+      - "hoe"
+      - "wat"
+      - "waar"
+      - "wanneer"
+      - "waarom"
+      - "ik wil"
+      - "ik kan niet"
+      - "weet niet"
+  es:
+    markers:
+      - "cómo"
+      - "qué"
+      - "dónde"
+      - "cuándo"
+      - "por qué"
+      - "puedo"
+      - "ayuda"
+      - "quiero"
+  fr:
+    markers:
+      - "comment"
+      - "quoi"
+      - "où"
+      - "quand"
+      - "pourquoi"
+      - "puis je"
+      - "aide"
+      - "besoin"
+  de:
+    markers:
+      - "wie"
+      - "was"
+      - "wo"
+      - "wann"
+      - "warum"
+      - "kann ich"
+      - "hilfe"
+      - "brauche"
+
+# Chat bot categories.
+# Each category has:
+#   intent-required: true/false - whether the message must look like a question
+#   keywords: list of phrases to match (multi-word phrases are matched as token sequences)
+#   answers: map of language code -> response (uses "en" as fallback)
+categories:
+  RANKS:
+    intent-required: true
+    keywords:
+      - "rank"
+      - "ranks"
+      - "donor rank"
+      - "rank up"
+      - "upgrade rank"
+      - "rank benefits"
+      - "rank perks"
+      - "what rank"
+      - "which rank"
+    answers:
+      en: "Check out our ranks at the server store! Use /ranks in-game to see all available ranks and their perks."
+      nl: "Bekijk onze ranks in de serverwinkel! Gebruik /ranks in het spel om alle beschikbare ranks en voordelen te zien."
+      es: "Consulta nuestros rangos en la tienda del servidor. Usa /ranks en el juego para ver todos los rangos disponibles."
+      fr: "Consulte nos rangs dans la boutique du serveur ! Utilise /ranks en jeu pour voir tous les rangs disponibles."
+      de: "Schau dir unsere Ränge im Server-Shop an! Benutze /ranks im Spiel, um alle verfügbaren Ränge zu sehen."
+
+  SPAWN:
+    intent-required: true
+    keywords:
+      - "spawn"
+      - "where is spawn"
+      - "how to get to spawn"
+      - "go to spawn"
+      - "teleport spawn"
+      - "tp spawn"
+      - "get back to spawn"
+    answers:
+      en: "Use /spawn to teleport back to the server spawn point!"
+      nl: "Gebruik /spawn om terug te teleporteren naar het spawn punt!"
+      es: "Usa /spawn para teletransportarte al punto de aparición del servidor."
+      fr: "Utilise /spawn pour te téléporter au point d'apparition du serveur !"
+      de: "Benutze /spawn, um zum Server-Spawnpunkt zu teleportieren!"
+
+  SERVER_IP:
+    intent-required: true
+    keywords:
+      - "server ip"
+      - "ip address"
+      - "what is the ip"
+      - "server address"
+      - "how to join"
+      - "how to connect"
+      - "join server"
+      - "connect server"
+    answers:
+      en: "You can connect to our server using the IP shown on our website or Discord! Use /discord to get an invite link."
+      nl: "Je kunt verbinding maken met onze server via het IP op onze website of Discord! Gebruik /discord voor een uitnodigingslink."
+      es: "Puedes conectarte a nuestro servidor usando la IP de nuestra web o Discord. Usa /discord para obtener un enlace."
+      fr: "Tu peux te connecter avec l'IP sur notre site ou Discord ! Utilise /discord pour un lien d'invitation."
+      de: "Du kannst dich mit der IP auf unserer Website oder Discord verbinden! Benutze /discord für einen Einladungslink."
+
+  DISCORD:
+    intent-required: true
+    keywords:
+      - "discord"
+      - "discord server"
+      - "join discord"
+      - "discord link"
+      - "invite"
+      - "invite link"
+      - "discord join"
+    answers:
+      en: "Use /discord in-game to get an invite link to our Discord server!"
+      nl: "Gebruik /discord in het spel om een uitnodigingslink voor onze Discord te krijgen!"
+      es: "Usa /discord en el juego para obtener un enlace de invitación a nuestro Discord."
+      fr: "Utilise /discord en jeu pour obtenir un lien d'invitation vers notre Discord !"
+      de: "Benutze /discord im Spiel, um einen Einladungslink zu unserem Discord zu bekommen!"
+
+  RULES:
+    intent-required: true
+    keywords:
+      - "rules"
+      - "server rules"
+      - "what is not allowed"
+      - "is hacking allowed"
+      - "is griefing allowed"
+      - "is cheating allowed"
+    answers:
+      en: "Be respectful, no hacking, no griefing, no spamming. Full rules can be found in our Discord! Use /discord to join."
+      nl: "Wees respectvol, geen hacks, geen griefing, geen spam. Volledige regels staan in onze Discord!"
+      es: "Sé respetuoso, sin hacks, sin griefing, sin spam. Las reglas completas están en nuestro Discord."
+      fr: "Sois respectueux, pas de hacks, pas de grief, pas de spam. Les règles complètes sont sur notre Discord !"
+      de: "Sei respektvoll, kein Hacken, kein Griefing, kein Spammen. Vollständige Regeln im Discord!"
+
+  CLAIM:
+    intent-required: true
+    keywords:
+      - "claim"
+      - "land claim"
+      - "protect land"
+      - "land protection"
+      - "grief"
+      - "griefing"
+      - "golden shovel"
+      - "claim land"
+      - "protect my base"
+      - "protect my house"
+    answers:
+      en: "Protect your land by claiming it with a Golden Shovel! Right-click two opposite corners to claim an area. Use /claiminfo for more details."
+      nl: "Bescherm je land door het te claimen met een Gouden Schop! Klik twee hoeken aan om een gebied te claimen."
+      es: "Protege tu tierra reclamándola con una Pala Dorada. Haz clic derecho en dos esquinas opuestas para reclamar."
+      fr: "Protège ta terre avec une Pelle en Or ! Clique droit sur deux coins opposés pour revendiquer une zone."
+      de: "Schütze dein Land mit einer Goldenen Schaufel! Klicke mit Rechtsklick auf zwei gegenüberliegende Ecken."
+
+  BUG_REPORT:
+    intent-required: true
+    keywords:
+      - "bug"
+      - "glitch"
+      - "broken command"
+      - "not working"
+      - "error"
+      - "bugged"
+      - "found a bug"
+      - "report bug"
+    answers:
+      en: "Found a bug? Please report it in our Discord! Use /discord to join and open a support ticket with details."
+      nl: "Bug gevonden? Meld het in onze Discord! Gebruik /discord om te joinen en open een support ticket."
+      es: "Encontraste un bug? Repórtalo en nuestro Discord. Usa /discord para unirte y abre un ticket de soporte."
+      fr: "Tu as trouvé un bug ? Signale-le sur notre Discord ! Utilise /discord et ouvre un ticket de support."
+      de: "Bug gefunden? Melde es in unserem Discord! Benutze /discord und öffne ein Support-Ticket."
